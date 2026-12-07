@@ -22,7 +22,7 @@ ROBOTS_PATH = os.path.join(BASE_DIR, "robots.txt")
 RSS_PATH = os.path.join(BASE_DIR, "rss.xml")
 
 STORE_URL = "https://www.sushilaagrofert.com"
-BLOG_BASE_URL = "https://sushilaagrofert-boop.github.io/sushila-agrofert-blog"
+BLOG_BASE_URL = "https://blog.sushilaagrofert.com"
 POSTS_PER_DAY = 15
 
 os.makedirs(POSTS_DIR, exist_ok=True)
