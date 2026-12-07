@@ -1,0 +1,34 @@
+name: Daily 15 SEO Blogs Auto-Publisher
+
+on:
+  schedule:
+    # 05:41 UTC = 11:11 AM IST (Indian Standard Time)
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-15-blogs:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Generate 15 Trending-Keyword SEO Blogs
+        run: |
+          python seo_blog_engine.py --count 15
+
+      - name: Commit & Push Public SEO Blog Site
+        run: |
+          git config --global user.name "Sushila SEO Bot"
+          git config --global user.email "bot@sushilaagrofert.com"
+          git add posts/ index.html sitemap.xml robots.txt rss.xml keywords_tracker.csv blog_state.json
+          git diff --staged --quiet || (git commit -m "Publish 15 daily SEO blogs [skip ci]" && git push)

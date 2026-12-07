@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sushilaagrofert-boop.github.io/sushila-agrofert-blog/sitemap.xml
