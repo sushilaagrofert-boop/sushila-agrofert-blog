@@ -1,16 +1,20 @@
-name: Daily 15 SEO Blogs Auto-Publisher
+name: 2-Hourly SEO Blog Auto-Publisher
 
 on:
   schedule:
-    # 05:41 UTC = 11:11 AM IST (Indian Standard Time)
-    - cron: '41 5 * * *'
+    # Every 2 hours at :41 UTC (e.g. 05:41 UTC = 11:11 AM IST)
+    - cron: '41 */2 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: publish-seo-blog
+  cancel-in-progress: false
+
 jobs:
-  publish-15-blogs:
+  publish-seo-blog:
     runs-on: ubuntu-latest
 
     steps:
@@ -22,13 +26,13 @@ jobs:
         with:
           python-version: '3.10'
 
-      - name: Generate 15 Trending-Keyword SEO Blogs
+      - name: Generate Trending-Keyword SEO Blog
         run: |
-          python seo_blog_engine.py --count 15
+          python seo_blog_engine.py --count 1
 
       - name: Commit & Push Public SEO Blog Site
         run: |
           git config --global user.name "Sushila SEO Bot"
           git config --global user.email "bot@sushilaagrofert.com"
-          git add posts/ index.html sitemap.xml robots.txt rss.xml keywords_tracker.csv blog_state.json
-          git diff --staged --quiet || (git commit -m "Publish 15 daily SEO blogs [skip ci]" && git push)
+          git add posts/ images/ index.html sitemap.xml robots.txt rss.xml keywords_tracker.csv blog_state.json
+          git diff --staged --quiet || (git commit -m "Publish 2-hourly SEO blog [skip ci]" && git push)
